@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn in Dollars – Ghar Baithe Online Income 💸</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #ff4500;
+    --gold: #ffb700;
+    --dark: #0d0d0d;
+    --card: #181818;
+    --card2: #1f1f1f;
+    --text: #f0f0f0;
+    --muted: #aaa;
+    --green: #00e676;
+    --radius: 14px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Hind',sans-serif; background:var(--dark); color:var(--text); line-height:1.65; overflow-x:hidden; }
+  h1,h2,h3 { font-family:'Baloo 2',cursive; }
+
+  /* STICKY */
+  .sticky-bar {
+    position:fixed; top:0; left:0; right:0; z-index:999;
+    background:rgba(13,13,13,0.96); backdrop-filter:blur(12px);
+    padding:10px 20px; display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid #222;
+  }
+  .logo { font-family:'Baloo 2',cursive; font-weight:800; font-size:1.1rem; color:var(--gold); }
+  .sticky-cta {
+    background:linear-gradient(135deg,var(--fire),var(--gold));
+    color:#fff; font-weight:700; font-size:0.85rem;
+    padding:8px 18px; border-radius:50px; text-decoration:none;
+    animation:pulse 2s infinite;
+  }
+
+  /* HERO */
+  .hero {
+    padding:110px 20px 64px; text-align:center;
+    background:radial-gradient(ellipse at top,#1a0900 0%,var(--dark) 68%);
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+    width:520px; height:520px;
+    background:radial-gradient(circle,rgba(255,69,0,0.13) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .badge {
+    display:inline-block;
+    background:rgba(255,183,0,0.12); border:1px solid rgba(255,183,0,0.35);
+    color:var(--gold); font-size:0.78rem; font-weight:600;
+    padding:5px 16px; border-radius:50px; margin-bottom:20px; letter-spacing:.5px;
+  }
+  .hero h1 {
+    font-size:clamp(1.9rem,6vw,3.2rem); font-weight:800; line-height:1.2;
+    background:linear-gradient(135deg,#fff 30%,var(--gold));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:14px;
+  }
+  .hero .sub { font-size:1.05rem; color:var(--muted); max-width:480px; margin:0 auto 28px; }
+
+  .hero-stats { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:34px; }
+  .stat-box {
+    background:var(--card); border:1px solid #2a2a2a;
+    border-radius:var(--radius); padding:14px 20px; text-align:center;
+  }
+  .stat-box .num { font-family:'Baloo 2',cursive; font-size:1.5rem; font-weight:800; color:var(--gold); }
+  .stat-box .lbl { font-size:0.72rem; color:var(--muted); margin-top:2px; }
+
+  /* BUTTONS */
+  .btn-fire {
+    display:inline-block;
+    background:linear-gradient(135deg,#ff4500,#ff8c00);
+    color:#fff; font-weight:800; font-size:1.05rem;
+    padding:15px 34px; border-radius:50px; border:none;
+    text-decoration:none; cursor:pointer;
+    box-shadow:0 4px 28px rgba(255,69,0,0.38);
+    animation:pulse 2s infinite; position:relative; overflow:hidden;
+  }
+  .btn-fire::after {
+    content:''; position:absolute; top:-50%; left:-60%;
+    width:40%; height:200%;
+    background:rgba(255,255,255,0.15); transform:skewX(-20deg);
+    animation:shimmer 2.5s infinite;
+  }
+  .btn-green {
+    display:inline-block;
+    background:linear-gradient(135deg,#00c853,#00e676);
+    color:#000; font-weight:800; font-size:1.05rem;
+    padding:15px 34px; border-radius:50px; text-decoration:none;
+    box-shadow:0 4px 26px rgba(0,230,118,0.28);
+    animation:pulse 2.2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+  @keyframes shimmer { 0%{left:-60%} 100%{left:130%} }
+
+  /* SECTION */
+  section { padding:56px 20px; max-width:680px; margin:0 auto; }
+  .sec-title { font-size:1.55rem; font-weight:800; margin-bottom:22px; text-align:center; }
+  .fire-text{color:var(--fire);} .gold-text{color:var(--gold);} .green-text{color:var(--green);}
+
+  .divider { height:1px; background:linear-gradient(90deg,transparent,#2e2e2e,transparent); margin:0 16px; }
+
+  /* STEP CARD */
+  .step-card {
+    background:var(--card); border:1px solid #252525;
+    border-radius:var(--radius); padding:28px 22px;
+    margin-bottom:14px; position:relative; transition:border-color .3s;
+  }
+  .step-card:hover { border-color:var(--fire); }
+  .step-num {
+    position:absolute; top:-14px; left:18px;
+    background:linear-gradient(135deg,var(--fire),var(--gold));
+    color:#fff; font-family:'Baloo 2',cursive; font-weight:800;
+    font-size:.82rem; padding:4px 14px; border-radius:50px;
+  }
+  .step-card h3 { font-size:1.15rem; margin-bottom:8px; }
+  .step-card p { color:var(--muted); font-size:.93rem; }
+
+  /* CHECKLIST */
+  .checklist { list-style:none; margin:16px 0; }
+  .checklist li { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; font-size:.93rem; }
+  .checklist li::before { content:'✔'; color:var(--green); font-weight:700; flex-shrink:0; margin-top:2px; }
+
+  /* FEATURES */
+  .features { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:22px 0; }
+  .feat {
+    background:var(--card2); border:1px solid #252525;
+    border-radius:var(--radius); padding:18px 14px; text-align:center;
+  }
+  .feat .icon { font-size:1.7rem; margin-bottom:7px; }
+  .feat .ftitle { font-family:'Baloo 2',cursive; font-weight:700; font-size:.92rem; color:var(--gold); }
+  .feat .fdesc { font-size:.78rem; color:var(--muted); margin-top:3px; }
+
+  /* URGENCY */
+  .urgency-box {
+    background:linear-gradient(135deg,rgba(255,69,0,.1),rgba(255,183,0,.1));
+    border:1px solid rgba(255,69,0,.3);
+    border-radius:var(--radius); padding:26px; text-align:center; margin:22px 0;
+  }
+  .urgency-box h3 { color:var(--fire); font-size:1.2rem; margin-bottom:10px; }
+  .urgency-box p { color:var(--muted); font-size:.88rem; }
+
+  /* TIMER */
+  .timer-wrap { display:flex; justify-content:center; gap:12px; margin:18px 0; }
+  .timer-box {
+    background:var(--card); border:1px solid #333;
+    border-radius:10px; padding:12px 16px; text-align:center; min-width:62px;
+  }
+  .t-num { font-family:'Baloo 2',cursive; font-size:1.8rem; font-weight:800; color:var(--fire); }
+  .t-label { font-size:.68rem; color:var(--muted); text-transform:uppercase; }
+
+  /* WHATSAPP */
+  .wa-box {
+    background:rgba(37,211,102,.07); border:1px solid rgba(37,211,102,.28);
+    border-radius:var(--radius); padding:28px; text-align:center;
+  }
+  .wa-btn {
+    display:inline-flex; align-items:center; gap:10px;
+    background:#25d366; color:#fff; font-weight:800; font-size:1rem;
+    padding:13px 28px; border-radius:50px; text-decoration:none;
+    box-shadow:0 4px 18px rgba(37,211,102,.28); margin-top:14px;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background:var(--card2); border-left:3px solid var(--gold);
+    border-radius:8px; padding:14px; margin:18px 0;
+    font-size:.8rem; color:var(--muted);
+  }
+
+  /* POPUP */
+  .popup-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,.82);
+    z-index:9999; display:flex; align-items:center; justify-content:center;
+    padding:20px; opacity:0; pointer-events:none; transition:opacity .4s;
+  }
+  .popup-overlay.show { opacity:1; pointer-events:all; }
+  .popup-box {
+    background:var(--card); border:1px solid #333;
+    border-radius:20px; padding:34px 26px; max-width:360px; width:100%;
+    text-align:center; position:relative;
+    transform:scale(.9); transition:transform .4s;
+  }
+  .popup-overlay.show .popup-box { transform:scale(1); }
+  .popup-close { position:absolute; top:14px; right:16px; background:none; border:none; color:var(--muted); font-size:1.4rem; cursor:pointer; }
+  .popup-box h2 { font-size:1.45rem; color:var(--gold); margin-bottom:10px; }
+  .popup-box p { color:var(--muted); font-size:.88rem; margin-bottom:20px; }
+
+  footer { text-align:center; padding:28px 20px; border-top:1px solid #1e1e1e; font-size:.78rem; color:#555; }
+
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .6s,transform .6s; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:480px) { .features{grid-template-columns:1fr 1fr;} .hero-stats{gap:10px;} }
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <span class="logo">💸 EarnDollar</span>
+  <a href="https://authenticateapp.online/cl/i/veenjg" class="sticky-cta" target="_blank">Start Now →</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="badge">🌐 Mobile Friendly | Zero Investment | Beginner Friendly</div>
+  <h1>Ghar Baithe Karo<br>💵 Dollar Me Earning!</h1>
+  <p class="sub">Simple task complete karo, system samjho — aur apni online income shuru karo.<br>
+  <strong style="color:var(--gold)">No investment. No special skill. 100% Online.</strong></p>
+
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="num">$5–$50</div>
+      <div class="lbl">Daily Earning Range*</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">~2 Min</div>
+      <div class="lbl">Task Duration</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">FREE</div>
+      <div class="lbl">Zero Investment</div>
+    </div>
+  </div>
+
+  <a href="https://authenticateapp.online/cl/i/veenjg" class="btn-fire" target="_blank">🚀 Start Earning Now</a>
+
+  <div class="disclaimer" style="max-width:480px;margin:22px auto 0;">
+    *Earning results vary — yeh depend karta hai effort aur consistency par. Guaranteed income ka koi promise nahi hai.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ STEP 1 ══ -->
+<section class="reveal">
+  <div class="sec-title">⚡ <span class="fire-text">Step 1:</span> Pehle Ek Simple Task Karo</div>
+
+  <div class="step-card">
+    <div class="step-num">STEP 1 of 2</div>
+    <h3>🎯 Complete a Quick Task to Unlock Earning</h3>
+    <p>Niche button par click karo. Ek chhota sa task complete karna hoga — sirf 2 minutes lagenge. Yahi se aapka earning access unlock hoga.</p>
+  </div>
+
+  <ul class="checklist">
+    <li>Task bilkul beginner-friendly hai — koi experience nahi chahiye</li>
+    <li>Sirf mobile se kar sakte ho, laptop ki zaroorat nahi</li>
+    <li>Koi payment ya personal details nahi maangi jaayengi</li>
+    <li>Task ke baad Step 2 automatically available ho jaati hai</li>
+  </ul>
+
+  <div style="text-align:center;margin-top:28px;">
+    <a href="https://authenticateapp.online/cl/i/veenjg" class="btn-fire" target="_blank">👉 Start Task Now — It's Free!</a>
+  </div>
+
+  <div class="disclaimer">
+    ⚠ <strong>Important:</strong> Task complete karne ke baad hi earning system access milti hai. Yeh ek mandatory step hai.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ STEP 2 ══ -->
+<section class="reveal">
+  <div class="sec-title">💰 <span class="gold-text">Step 2:</span> Apna Earning System Activate Karo</div>
+
+  <div class="step-card">
+    <div class="step-num">STEP 2 of 2</div>
+    <h3>🔗 Free Account Banao &amp; Dusron ko Refer Karo</h3>
+    <p>Niche link se ek free account banao. Phir aap bhi logon ko refer karke dollar me earn karna shuru kar sakte ho. Jitna refer, utna earn.</p>
+  </div>
+
+  <div class="features">
+    <div class="feat">
+      <div class="icon">💵</div>
+      <div class="ftitle">Dollar Income</div>
+      <div class="fdesc">USD me earn karo</div>
+    </div>
+    <div class="feat">
+      <div class="icon">📱</div>
+      <div class="ftitle">Mobile Friendly</div>
+      <div class="fdesc">Phone se manage karo</div>
+    </div>
+    <div class="feat">
+      <div class="icon">🔄</div>
+      <div class="ftitle">Passive Earning</div>
+      <div class="fdesc">Refer karo, earn karte raho</div>
+    </div>
+    <div class="feat">
+      <div class="icon">🆓</div>
+      <div class="ftitle">Zero Investment</div>
+      <div class="fdesc">Join karna bilkul free</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:10px;">
+    <a href="https://members.ogads.com/register?r=452368" class="btn-green" target="_blank">✅ Create FREE Account Now</a>
+  </div>
+
+  <div class="disclaimer">
+    ⚠ Yeh ek referral-based system hai. Income aapki activity aur referrals par depend karti hai. Koi guaranteed amount nahi hai — results individual effort par vary karte hain.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ WHY JOIN ══ -->
+<section class="reveal">
+  <div class="sec-title">🔥 Kyun Join Karna Chahiye?</div>
+  <ul class="checklist" style="font-size:1rem;">
+    <li><strong>Dollar me income</strong> — Indian rupees nahi, direct USD earning</li>
+    <li><strong>Daily passive earning possible</strong> — ek baar system set karo, earn karte raho</li>
+    <li><strong>Unlimited earning potential</strong> — jitna zyada refer, utna zyada income</li>
+    <li><strong>No investment required</strong> — zero paise lagne ka koi chance nahi</li>
+    <li><strong>100% beginner friendly</strong> — koi prior knowledge ya skill nahi chahiye</li>
+    <li><strong>Mobile se manage karo</strong> — koi PC setup nahi chahiye</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ URGENCY ══ -->
+<section class="reveal">
+  <div class="urgency-box">
+    <h3>⏳ Limited Time Opportunity!</h3>
+    <p>Yeh method abhi available hai — lekin online platforms par kabhi bhi changes aate rehte hain. Jitna jaldi shuru karoge, utna zyada time milega system samajhne ka.</p>
+    <div class="timer-wrap">
+      <div class="timer-box"><div class="t-num" id="th">23</div><div class="t-label">Hours</div></div>
+      <div class="timer-box"><div class="t-num" id="tm">59</div><div class="t-label">Min</div></div>
+      <div class="timer-box"><div class="t-num" id="ts">59</div><div class="t-label">Sec</div></div>
+    </div>
+    <a href="https://authenticateapp.online/cl/i/veenjg" class="btn-fire" target="_blank" style="margin-top:8px;display:inline-block;">🔥 Abhi Shuru Karo — Ab Nahi Toh Kab!</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ WHATSAPP ══ -->
+<section class="reveal">
+  <div class="wa-box">
+    <div style="font-size:2.4rem;margin-bottom:10px;">📲</div>
+    <h2 style="font-size:1.4rem;margin-bottom:8px;">Koi Doubt? Seedha Pooch Lo!</h2>
+    <p style="color:var(--muted);font-size:.93rem;">
+      For any questions or guidance, WhatsApp par message karo.<br>
+      Hum personally guide karenge — step by step.
+    </p>
+    <a href="https://wa.me/918830421397" class="wa-btn" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp: 8830421397
+    </a>
+    <p style="color:var(--muted);font-size:.78rem;margin-top:12px;">📞 Zyada jankari ke liye WhatsApp par message karo</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>💸 EarnDollar | Online Earning Platform</p>
+  <p style="margin-top:6px;">⚠ Disclaimer: Yeh ek earning opportunity hai, guaranteed income nahi. Results individual effort par depend karte hain. Koi bhi financial decision apni samajh se lo.</p>
+</footer>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div style="font-size:2.4rem;margin-bottom:10px;">💰</div>
+    <h2>Earning Opportunity!</h2>
+    <p>Aaj hi pehla step complete karo aur apna dollar earning system activate karo — bilkul free hai!</p>
+    <a href="https://authenticateapp.online/cl/i/veenjg" class="btn-fire" target="_blank" onclick="closePopup()" style="display:inline-block;">🚀 Task Shuru Karo</a>
+    <div style="margin-top:14px;">
+      <span onclick="closePopup()" style="color:var(--muted);font-size:.8rem;cursor:pointer;text-decoration:underline;">Baad mein dekhta hoon</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  // Popup: 5s delay
+  setTimeout(() => document.getElementById('popup').classList.add('show'), 5000);
+  function closePopup() { document.getElementById('popup').classList.remove('show'); }
+
+  // Exit intent
+  let exitShown = false;
+  document.addEventListener('mouseleave', e => {
+    if(e.clientY < 10 && !exitShown) { exitShown = true; document.getElementById('popup').classList.add('show'); }
+  });
+
+  // Countdown timer
+  let total = 23*3600 + 59*60 + 59;
+  const th = document.getElementById('th');
+  const tm = document.getElementById('tm');
+  const ts = document.getElementById('ts');
+  setInterval(() => {
+    if(total <= 0) return; total--;
+    th.textContent = String(Math.floor(total/3600)).padStart(2,'0');
+    tm.textContent = String(Math.floor((total%3600)/60)).padStart(2,'0');
+    ts.textContent = String(total%60).padStart(2,'0');
+  }, 1000);
+</script>
+</body>
+</html>
